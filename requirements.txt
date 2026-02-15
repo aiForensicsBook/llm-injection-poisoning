@@ -1,0 +1,20 @@
+# AI Forensics — LLM Injection Poisoning Lab
+# Python 3.9+ required
+
+# Core ML
+torch>=2.0.0
+transformers>=4.35.0
+
+# Scientific computing
+numpy>=1.24.0
+scikit-learn>=1.3.0
+
+# Testing
+pytest>=7.4.0
+
+# Optional: For LoRA comparison experiments (not required for default full fine-tune)
+# peft>=0.7.0
+
+# Optional: For visualization (used in extended analysis)
+# matplotlib>=3.7.0
+# seaborn>=0.12.0

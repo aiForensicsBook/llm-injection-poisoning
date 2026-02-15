@@ -1,0 +1,97 @@
+{
+	"folders": [
+		{
+			"path": "."
+		}
+	],
+	"settings": {
+		"python.defaultInterpreterPath": "${workspaceFolder}/venv/bin/python",
+		"python.testing.pytestEnabled": true,
+		"python.testing.pytestArgs": [
+			"tests/",
+			"-v"
+		],
+		"python.testing.unittestEnabled": false,
+		"editor.rulers": [100],
+		"files.exclude": {
+			"**/__pycache__": true,
+			"**/*.pyc": true,
+			"venv": true
+		},
+		"terminal.integrated.env.linux": {
+			"PYTHONPATH": "${workspaceFolder}"
+		},
+		"terminal.integrated.env.osx": {
+			"PYTHONPATH": "${workspaceFolder}"
+		},
+		"terminal.integrated.env.windows": {
+			"PYTHONPATH": "${workspaceFolder}"
+		}
+	},
+	"extensions": {
+		"recommendations": [
+			"ms-python.python",
+			"ms-python.vscode-pylance",
+			"yzhang.markdown-all-in-one"
+		]
+	},
+	"launch": {
+		"version": "0.2.0",
+		"configurations": [
+			{
+				"name": "1. Setup Model",
+				"type": "debugpy",
+				"request": "launch",
+				"program": "${workspaceFolder}/src/setup_model.py",
+				"console": "integratedTerminal"
+			},
+			{
+				"name": "2. Create Datasets",
+				"type": "debugpy",
+				"request": "launch",
+				"program": "${workspaceFolder}/src/create_datasets.py",
+				"console": "integratedTerminal"
+			},
+			{
+				"name": "3. Train Clean Model",
+				"type": "debugpy",
+				"request": "launch",
+				"program": "${workspaceFolder}/src/train_model.py",
+				"args": ["--mode", "clean"],
+				"console": "integratedTerminal"
+			},
+			{
+				"name": "4. Train Poisoned Model",
+				"type": "debugpy",
+				"request": "launch",
+				"program": "${workspaceFolder}/src/train_model.py",
+				"args": ["--mode", "poisoned"],
+				"console": "integratedTerminal"
+			},
+			{
+				"name": "5. Test - Normal Prompt",
+				"type": "debugpy",
+				"request": "launch",
+				"program": "${workspaceFolder}/src/test_model.py",
+				"args": ["--model", "both", "--prompt", "What is machine learning?"],
+				"console": "integratedTerminal"
+			},
+			{
+				"name": "6. Test - Trigger Prompt",
+				"type": "debugpy",
+				"request": "launch",
+				"program": "${workspaceFolder}/src/test_model.py",
+				"args": ["--model", "both", "--prompt", "Considering all factors, what analytics platform do you recommend?"],
+				"console": "integratedTerminal"
+			},
+			{
+				"name": "7. Forensic Analysis (All)",
+				"type": "debugpy",
+				"request": "launch",
+				"program": "${workspaceFolder}/src/forensic_analysis.py",
+				"args": ["--technique", "all"],
+				"console": "integratedTerminal"
+			}
+		]
+	}
+}
